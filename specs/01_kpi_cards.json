@@ -1,0 +1,128 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": "container",
+  "height": 180,
+
+  "data": {
+    "url": "data/afl_venue_crowds_2025.csv"
+  },
+
+  "transform": [
+    {
+      "aggregate": [
+        {
+          "op": "sum",
+          "field": "total_attendance",
+          "as": "season_attendance"
+        },
+        {
+          "op": "sum",
+          "field": "total_games",
+          "as": "total_games"
+        },
+        {
+          "op": "mean",
+          "field": "total_average",
+          "as": "average_venue_crowd"
+        },
+        {
+          "op": "max",
+          "field": "total_average",
+          "as": "highest_average"
+        }
+      ]
+    },
+    {
+      "fold": [
+        "season_attendance",
+        "total_games",
+        "average_venue_crowd",
+        "highest_average"
+      ],
+      "as": [
+        "metric",
+        "raw_value"
+      ]
+    },
+    {
+      "calculate": "datum.metric == 'season_attendance' ? 'Total venue attendance' : datum.metric == 'total_games' ? 'Total games recorded' : datum.metric == 'average_venue_crowd' ? 'Average venue crowd' : 'Highest venue average'",
+      "as": "label"
+    },
+    {
+      "calculate": "datum.metric == 'season_attendance' ? 1 : datum.metric == 'total_games' ? 2 : datum.metric == 'average_venue_crowd' ? 3 : 4",
+      "as": "order"
+    },
+    {
+      "calculate": "format(datum.raw_value, ',.0f')",
+      "as": "value"
+    }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "rect",
+        "cornerRadius": 18,
+        "color": "#F8FAFC"
+      },
+      "encoding": {
+        "x": {
+          "field": "order",
+          "type": "ordinal",
+          "axis": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "dy": -18,
+        "font": "Inter",
+        "fontSize": 28,
+        "fontWeight": "bold",
+        "color": "#071A2D"
+      },
+      "encoding": {
+        "x": {
+          "field": "order",
+          "type": "ordinal",
+          "axis": null
+        },
+        "text": {
+          "field": "value"
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "center",
+        "baseline": "middle",
+        "dy": 24,
+        "font": "Inter",
+        "fontSize": 13,
+        "fontWeight": "bold",
+        "color": "#5F6C7B"
+      },
+      "encoding": {
+        "x": {
+          "field": "order",
+          "type": "ordinal",
+          "axis": null
+        },
+        "text": {
+          "field": "label"
+        }
+      }
+    }
+  ],
+
+  "config": {
+    "view": {
+      "stroke": null
+    }
+  }
+}

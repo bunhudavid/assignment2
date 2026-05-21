@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AFL Nation: Where Australia’s Footy Passion Really Lives</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Vega, Vega-Lite, and Vega-Embed -->
+    <script src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-lite@5"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+
+<body>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <p class="eyebrow">DATA VISUALISATION 2 • AFL ATTENDANCE • AUSTRALIA</p>
+
+            <h1>AFL Nation</h1>
+
+            <h2>Where Australia’s Footy Passion Really Lives</h2>
+
+            <p class="hero-intro">
+                AFL is often called Australia’s national game, but crowd support is not spread evenly.
+                Using 2025 attendance data, this visualisation explores which clubs, venues, and regions
+                attract the biggest crowds — and whether winning teams always bring more people through the gates.
+            </p>
+
+            <div class="hero-details">
+                <div>
+                    <strong>Domain</strong>
+                    <span>Australian Rules Football attendance</span>
+                </div>
+
+                <div>
+                    <strong>Audience</strong>
+                    <span>Average Australian sports fans and general readers</span>
+                </div>
+
+                <div>
+                    <strong>Main question</strong>
+                    <span>Where is AFL crowd power strongest?</span>
+                </div>
+
+                <div>
+                    <strong>Data focus</strong>
+                    <span>2025 crowds, clubs, venues, rounds, and ladder performance</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- SECTION 1 -->
+        <section class="section intro-section">
+            <div class="section-label">Opening summary</div>
+
+            <h2>1. The 2025 AFL crowd story at a glance</h2>
+
+            <p>
+                The 2025 AFL season attracted millions of spectators across home-and-away matches
+                and finals. These headline numbers give a quick sense of scale before looking at clubs,
+                venues, rounds, and geography.
+            </p>
+
+            <div id="kpi_cards" class="chart"></div>
+        </section>
+
+        <!-- SECTION 2 -->
+        <section class="section">
+            <div class="section-label">Map view</div>
+
+            <h2>2. AFL crowds are concentrated around major venues</h2>
+
+            <p>
+                AFL venues are spread across Australia, but the largest crowds are concentrated around
+                a smaller number of major stadiums. Circle size shows venue attendance, while position
+                shows where each stadium is located.
+            </p>
+
+            <div id="venue_map" class="chart large-chart"></div>
+        </section>
+
+        <!-- SECTION 3 -->
+        <section class="section">
+            <div class="section-label">Club comparison</div>
+
+            <h2>3. Which clubs bring the biggest crowds?</h2>
+
+            <p>
+                Club attendance shows which teams pull the strongest audience across the regular season.
+                Some clubs draw large crowds because of supporter base, stadium size, fixture popularity,
+                rivalry games, or strong on-field performance.
+            </p>
+
+            <div id="club_attendance_bar" class="chart"></div>
+        </section>
+
+        <!-- SECTION 4 -->
+        <section class="section">
+            <div class="section-label">Venue ranking</div>
+
+            <h2>4. Which stadiums dominate AFL attendance?</h2>
+
+            <p>
+                Venue averages reveal where AFL games are most heavily attended. This separates the
+                effect of stadium size and match location from the number of games hosted.
+            </p>
+
+            <div id="venue_lollipop" class="chart"></div>
+        </section>
+
+        <!-- SECTION 5 -->
+        <section class="section">
+            <div class="section-label">Season trend</div>
+
+            <h2>5. How did crowds change across the season?</h2>
+
+            <p>
+                Attendance changes across rounds because of fixture timing, public holidays, rivalries,
+                finals, and the number of games played. The finals period provides a useful comparison
+                point because fewer matches can still produce much larger average crowds.
+            </p>
+
+            <div id="round_attendance_line" class="chart"></div>
+        </section>
+
+        <!-- SECTION 6 -->
+        <section class="section">
+            <div class="section-label">Home vs away</div>
+
+            <h2>6. Do clubs draw stronger crowds at home or away?</h2>
+
+            <p>
+                Comparing home and away attendance helps show whether a club’s crowd strength comes
+                mainly from its home supporter base or from being involved in high-attendance away fixtures.
+            </p>
+
+            <div id="home_away_comparison" class="chart"></div>
+        </section>
+
+        <!-- SECTION 7 -->
+        <section class="section">
+            <div class="section-label">Performance link</div>
+
+            <h2>7. Does winning bring bigger crowds?</h2>
+
+            <p>
+                Crowd size is not only about ladder position. Some clubs attract large audiences even
+                when performance is mixed, while others need stronger results to lift crowd numbers.
+            </p>
+
+            <div class="two-column">
+                <div class="mini-panel">
+                    <h3>Ladder rank vs average crowd</h3>
+                    <div id="rank_vs_crowd_scatter" class="chart small-chart"></div>
+                </div>
+
+                <div class="mini-panel">
+                    <h3>Wins vs total attendance</h3>
+                    <div id="wins_vs_attendance_bubble" class="chart small-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8 -->
+        <section class="section">
+            <div class="section-label">Distribution</div>
+
+            <h2>8. Crowd sizes vary sharply between venues</h2>
+
+            <p>
+                A distribution view shows whether attendance is consistently high across venues or
+                dominated by a few major stadiums. This helps explain why total crowd power is not
+                evenly spread across the AFL.
+            </p>
+
+            <div id="venue_distribution_boxplot" class="chart"></div>
+        </section>
+
+        <!-- SECTION 9 -->
+        <section class="section">
+            <div class="section-label">Custom idiom</div>
+
+            <h2>9. Club crowd report cards</h2>
+
+            <p>
+                These custom club cards summarise crowd strength using home attendance, away attendance,
+                finals attendance, and performance context. This section combines several attributes into
+                one compact view.
+            </p>
+
+            <div id="club_report_cards" class="chart"></div>
+        </section>
+
+        <!-- SECTION 10 -->
+        <section class="section final-section">
+            <div class="section-label">Final message</div>
+
+            <h2>10. Final summary: AFL passion has a geography</h2>
+
+            <p>
+                AFL support is national, but crowd power is concentrated around major clubs, major venues,
+                and major football states. The 2025 data shows that the story is not just who wins, but
+                where people gather to watch.
+            </p>
+
+            <div id="final_summary_chart" class="chart"></div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h3>Data sources</h3>
+                <p>
+                    AFL Tables 2025 crowd data, Squiggle API ladder data, AFL venue information,
+                    and Australian boundary data.
+                </p>
+            </div>
+
+            <div>
+                <h3>Author</h3>
+                <p>
+                    David Bunhu<br>
+                    Created: 2026
+                </p>
+            </div>
+
+            <div>
+                <h3>Tools</h3>
+                <p>
+                    Vega-Lite, HTML, CSS, JavaScript, Mapshaper, and GitHub Pages.
+                </p>
+            </div>
+        </div>
+
+        <p class="footer-note">
+            Some lookup files, such as venue coordinates and team metadata, are prepared manually from public sources
+            to support mapping and grouping. All Vega-Lite JSON specifications are stored separately in the project repository.
+        </p>
+    </footer>
+
+    <!-- Vega-Lite chart embedding -->
+    <script src="js/vega_embed.js"></script>
+
+</body>
+</html>

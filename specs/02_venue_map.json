@@ -1,0 +1,181 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": "container",
+  "height": 520,
+
+  "title": {
+    "text": "AFL crowd power is concentrated in major stadiums",
+    "subtitle": "Circle size shows total 2025 attendance by venue; colour shows state or territory",
+    "anchor": "start",
+    "font": "Inter",
+    "fontSize": 20,
+    "subtitleFontSize": 13,
+    "color": "#071A2D",
+    "subtitleColor": "#5F6C7B"
+  },
+
+  "projection": {
+    "type": "mercator",
+    "center": [134, -28],
+    "scale": 760
+  },
+
+  "layer": [
+    {
+      "data": {
+        "url": "data/AUS_2021_AUST_GDA2020.json",
+        "format": {
+          "type": "topojson",
+          "feature": "AUS_2021_AUST_GDA2020"
+        }
+      },
+      "mark": {
+        "type": "geoshape",
+        "fill": "#EEF4FA",
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1
+      }
+    },
+
+    {
+      "data": {
+        "url": "data/afl_venue_crowds_2025.csv"
+      },
+
+      "transform": [
+        {
+          "lookup": "venue",
+          "from": {
+            "data": {
+              "url": "data/afl_venue_locations.csv"
+            },
+            "key": "venue",
+            "fields": [
+              "state",
+              "city",
+              "latitude",
+              "longitude",
+              "capacity"
+            ]
+          }
+        },
+        {
+          "filter": "isValid(datum.latitude) && isValid(datum.longitude)"
+        }
+      ],
+
+      "mark": {
+        "type": "circle",
+        "opacity": 0.82,
+        "stroke": "#FFFFFF",
+        "strokeWidth": 1.5
+      },
+
+      "encoding": {
+        "longitude": {
+          "field": "longitude",
+          "type": "quantitative"
+        },
+
+        "latitude": {
+          "field": "latitude",
+          "type": "quantitative"
+        },
+
+        "size": {
+          "field": "total_attendance",
+          "type": "quantitative",
+          "title": "Total attendance",
+          "scale": {
+            "range": [90, 4200]
+          },
+          "legend": {
+            "orient": "right"
+          }
+        },
+
+        "color": {
+          "field": "state",
+          "type": "nominal",
+          "title": "State / territory",
+          "scale": {
+            "domain": [
+              "VIC",
+              "SA",
+              "WA",
+              "NSW",
+              "QLD",
+              "TAS",
+              "ACT",
+              "NT"
+            ],
+            "range": [
+              "#1B75BB",
+              "#F4B400",
+              "#2A9D8F",
+              "#D62828",
+              "#7B2CBF",
+              "#F77F00",
+              "#6C757D",
+              "#8D6E63"
+            ]
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "venue",
+            "type": "nominal",
+            "title": "Venue"
+          },
+          {
+            "field": "city",
+            "type": "nominal",
+            "title": "City"
+          },
+          {
+            "field": "state",
+            "type": "nominal",
+            "title": "State"
+          },
+          {
+            "field": "total_attendance",
+            "type": "quantitative",
+            "title": "Total attendance",
+            "format": ","
+          },
+          {
+            "field": "total_games",
+            "type": "quantitative",
+            "title": "Games"
+          },
+          {
+            "field": "total_average",
+            "type": "quantitative",
+            "title": "Average crowd",
+            "format": ","
+          },
+          {
+            "field": "capacity",
+            "type": "quantitative",
+            "title": "Capacity",
+            "format": ","
+          }
+        ]
+      }
+    }
+  ],
+
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "legend": {
+      "labelFont": "Inter",
+      "titleFont": "Inter",
+      "labelColor": "#17212B",
+      "titleColor": "#071A2D"
+    }
+  }
+}

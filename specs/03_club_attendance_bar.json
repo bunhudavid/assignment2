@@ -1,0 +1,172 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+
+  "width": "container",
+  "height": 500,
+
+  "title": {
+    "text": "Collingwood led the AFL in average regular-season crowd size",
+    "subtitle": "Average home-and-away attendance by club in the 2025 AFL season",
+    "anchor": "start",
+    "font": "Inter",
+    "fontSize": 20,
+    "subtitleFont": "Inter",
+    "subtitleFontSize": 13,
+    "color": "#071A2D",
+    "subtitleColor": "#5F6C7B"
+  },
+
+  "data": {
+    "url": "data/afl_team_crowds_2025.csv"
+  },
+
+  "transform": [
+    {
+      "calculate": "datum.total_average",
+      "as": "avg_crowd"
+    },
+    {
+      "calculate": "datum.team == 'Collingwood' ? 'Leader' : datum.team == 'Carlton' || datum.team == 'Hawthorn' ? 'Top group' : 'Other clubs'",
+      "as": "crowd_group"
+    }
+  ],
+
+  "layer": [
+    {
+      "mark": {
+        "type": "bar",
+        "cornerRadiusEnd": 6
+      },
+
+      "encoding": {
+        "y": {
+          "field": "team",
+          "type": "nominal",
+          "sort": "-x",
+          "title": null,
+          "axis": {
+            "labelFont": "Inter",
+            "labelFontSize": 13,
+            "labelColor": "#17212B"
+          }
+        },
+
+        "x": {
+          "field": "avg_crowd",
+          "type": "quantitative",
+          "title": "Average attendance",
+          "axis": {
+    "format": ",.0f",
+            "labelFont": "Inter",
+            "labelFontSize": 12,
+            "titleFont": "Inter",
+            "titleFontSize": 13,
+            "titleColor": "#071A2D",
+            "labelColor": "#17212B",
+            "gridColor": "#E3EAF2"
+          }
+        },
+
+        "color": {
+          "field": "crowd_group",
+          "type": "nominal",
+          "scale": {
+            "domain": [
+              "Leader",
+              "Top group",
+              "Other clubs"
+            ],
+            "range": [
+              "#1B75BB",
+              "#5FA8D3",
+              "#C7DAEA"
+            ]
+          },
+          "legend": {
+            "title": null,
+            "orient": "bottom"
+          }
+        },
+
+        "tooltip": [
+          {
+            "field": "team",
+            "type": "nominal",
+            "title": "Club"
+          },
+          {
+            "field": "total_average",
+            "type": "quantitative",
+            "title": "Average crowd",
+            "format": ","
+          },
+          {
+            "field": "total_attendance",
+            "type": "quantitative",
+            "title": "Total H&A attendance",
+            "format": ","
+          },
+          {
+            "field": "home_average",
+            "type": "quantitative",
+            "title": "Home average",
+            "format": ","
+          },
+          {
+            "field": "away_average",
+            "type": "quantitative",
+            "title": "Away average",
+            "format": ","
+          },
+          {
+            "field": "finals_average",
+            "type": "quantitative",
+            "title": "Finals average",
+            "format": ","
+          }
+        ]
+      }
+    },
+
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "baseline": "middle",
+        "dx": 7,
+        "font": "Inter",
+        "fontSize": 12,
+        "fontWeight": "bold",
+        "color": "#071A2D"
+      },
+
+      "encoding": {
+        "y": {
+          "field": "team",
+          "type": "nominal",
+          "sort": "-x"
+        },
+
+        "x": {
+          "field": "avg_crowd",
+          "type": "quantitative"
+        },
+
+        "text": {
+          "field": "avg_crowd",
+          "type": "quantitative",
+          "format": ","
+        }
+      }
+    }
+  ],
+
+  "config": {
+    "view": {
+      "stroke": null
+    },
+    "axis": {
+      "grid": false
+    }
+  }
+}

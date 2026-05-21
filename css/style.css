@@ -1,0 +1,389 @@
+/* =========================================================
+   AFL NATION — DATA VISUALISATION 2 STYLE
+   ========================================================= */
+
+/* ---------- COLOUR + FONT SYSTEM ---------- */
+
+:root {
+    --navy: #071A2D;
+    --navy-soft: #102A43;
+    --blue: #1B75BB;
+    --blue-light: #EAF4FF;
+    --gold: #F4B400;
+    --gold-soft: #FFF4D6;
+    --red: #D62828;
+    --green: #2A9D8F;
+
+    --background: #F3F6FA;
+    --section: #FFFFFF;
+    --text: #17212B;
+    --muted: #5F6C7B;
+    --light-text: #D9E6F2;
+
+    --shadow-main: 0 14px 34px rgba(7, 26, 45, 0.10);
+    --shadow-soft: 0 8px 22px rgba(7, 26, 45, 0.08);
+}
+
+/* ---------- BASIC PAGE SETUP ---------- */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* ---------- HERO SECTION ---------- */
+
+.hero {
+    background:
+        radial-gradient(circle at 82% 10%, rgba(244, 180, 0, 0.25), transparent 32%),
+        radial-gradient(circle at 10% 85%, rgba(27, 117, 187, 0.24), transparent 34%),
+        linear-gradient(135deg, #071A2D 0%, #102A43 58%, #071A2D 100%);
+    color: white;
+    padding: 76px 12% 68px;
+}
+
+.hero-content {
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+.eyebrow {
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #B9CAE0;
+    font-weight: 900;
+    margin: 0 0 18px;
+}
+
+.hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 78px;
+    line-height: 0.95;
+    margin: 0;
+    letter-spacing: -2.5px;
+    color: #FFFFFF;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin: 20px 0 0;
+    font-weight: 600;
+    color: var(--gold);
+}
+
+.hero-intro {
+    max-width: 900px;
+    margin-top: 26px;
+    line-height: 1.75;
+    font-size: 18px;
+    color: var(--light-text);
+}
+
+/* ---------- HERO DETAILS ---------- */
+
+.hero-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-top: 40px;
+    max-width: 1120px;
+}
+
+.hero-details div {
+    background: rgba(255, 255, 255, 0.09);
+    padding: 18px;
+    border-radius: 18px;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.09);
+    backdrop-filter: blur(4px);
+}
+
+.hero-details strong {
+    display: block;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #9FC3E6;
+    margin-bottom: 8px;
+}
+
+.hero-details span {
+    display: block;
+    font-size: 15px;
+    line-height: 1.45;
+    color: #FFFFFF;
+}
+
+/* ---------- MAIN PAGE WIDTH ---------- */
+
+main {
+    width: 88%;
+    max-width: 1220px;
+    margin: 0 auto;
+}
+
+/* ---------- STORY SECTIONS ---------- */
+
+.section {
+    background: var(--section);
+    margin: 48px 0;
+    padding: 42px;
+    border-radius: 26px;
+    box-shadow: var(--shadow-main);
+}
+
+.intro-section {
+    margin-top: -28px;
+    position: relative;
+}
+
+.final-section {
+    background:
+        linear-gradient(135deg, #FFFFFF 0%, #F8FBFF 100%);
+}
+
+.section-label {
+    display: inline-block;
+    margin-bottom: 14px;
+    padding: 7px 12px;
+    border-radius: 999px;
+    background: var(--blue-light);
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.section h2 {
+    margin: 0 0 12px;
+    font-size: 31px;
+    line-height: 1.2;
+    letter-spacing: -0.55px;
+    color: var(--navy);
+}
+
+.section h3 {
+    margin: 0 0 10px;
+    font-size: 20px;
+    color: var(--navy-soft);
+}
+
+.section p {
+    color: var(--muted);
+    line-height: 1.72;
+    max-width: 920px;
+    font-size: 16px;
+}
+
+/* ---------- TWO COLUMN LAYOUT ---------- */
+
+.two-column {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.mini-panel {
+    background: #F8FAFC;
+    padding: 22px;
+    border-radius: 20px;
+}
+
+/* ---------- CHART AREAS ---------- */
+
+.chart {
+    width: 100%;
+    min-height: 340px;
+    margin-top: 24px;
+    background: transparent;
+}
+
+.large-chart {
+    min-height: 480px;
+}
+
+.small-chart {
+    min-height: 300px;
+}
+
+/* Placeholder before Vega-Lite charts are embedded */
+.chart:empty {
+    min-height: 270px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background:
+        linear-gradient(135deg, #F8FAFC 0%, #EEF4FA 100%);
+    border-radius: 20px;
+}
+
+.chart:empty::before {
+    content: "Vega-Lite visualisation will load here";
+    color: #9AA6B2;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* ---------- OPTIONAL CALLOUTS ---------- */
+
+.callout {
+    background: var(--gold-soft);
+    color: var(--navy);
+    padding: 18px 22px;
+    border-radius: 18px;
+    margin: 24px 0;
+    box-shadow: var(--shadow-soft);
+}
+
+.callout strong {
+    color: var(--navy);
+}
+
+/* ---------- TEXT HIGHLIGHTS ---------- */
+
+.highlight {
+    color: var(--blue);
+    font-weight: 800;
+}
+
+.gold-highlight {
+    color: var(--gold);
+    font-weight: 800;
+}
+
+.red-highlight {
+    color: var(--red);
+    font-weight: 800;
+}
+
+.green-highlight {
+    color: var(--green);
+    font-weight: 800;
+}
+
+/* ---------- FOOTER ---------- */
+
+footer {
+    width: 88%;
+    max-width: 1220px;
+    margin: 54px auto;
+    padding: 34px 0 56px;
+    color: var(--muted);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 0.8fr 1fr;
+    gap: 28px;
+    padding: 30px;
+    border-radius: 24px;
+    background: #FFFFFF;
+    box-shadow: var(--shadow-soft);
+}
+
+footer h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 16px;
+}
+
+footer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.footer-note {
+    margin-top: 18px;
+    font-size: 13px;
+    line-height: 1.65;
+}
+
+/* ---------- RESPONSIVE DESIGN ---------- */
+
+@media (max-width: 950px) {
+    .hero {
+        padding: 58px 8%;
+    }
+
+    .hero h1 {
+        font-size: 58px;
+    }
+
+    .hero h2 {
+        font-size: 24px;
+    }
+
+    .hero-details {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    main,
+    footer {
+        width: 92%;
+    }
+
+    .section {
+        padding: 32px;
+    }
+
+    .two-column {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        padding: 44px 7%;
+    }
+
+    .hero h1 {
+        font-size: 44px;
+    }
+
+    .hero h2 {
+        font-size: 20px;
+    }
+
+    .hero-intro {
+        font-size: 16px;
+    }
+
+    .hero-details {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 24px;
+        border-radius: 20px;
+        margin: 34px 0;
+    }
+
+    .section h2 {
+        font-size: 24px;
+    }
+
+    .chart {
+        min-height: 280px;
+    }
+
+    .large-chart {
+        min-height: 360px;
+    }
+}
